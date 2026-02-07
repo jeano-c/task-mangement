@@ -1,0 +1,36 @@
+<div class="flex flex-col w-full mb-8">
+  <div class="flex justify-between items-start w-full gap-4">
+    <div class="flex flex-col gap-6 flex-1">
+      <div class="flex justify-between items-center w-full">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-poppins text-2xl font-bold text-gray-900">{{ title }}</h1>
+          <p class="font-poppins text-sm text-gray-500">{{ subtitle }}</p>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <button class="relative p-2 bg-white rounded-full border border-gray-200 shadow-sm">
+            <lucide-icon [img]="BellIcon" class="w-5 h-5 text-gray-600"></lucide-icon>
+            <span
+              class="absolute top-2 right-2.5 w-2 h-2 bg-red-500 rounded-full border border-white"
+            ></span>
+          </button>
+          <div class="w-10 h-10 rounded-full overflow-hidden border border-gray-200">
+            <img
+              src="https://i.pravatar.cc/150?img=11"
+              alt="Profile"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hidden lg:block">
+      <ng-content select="[header-extra]"></ng-content>
+    </div>
+  </div>
+
+  <div class="mt-8">
+    <ng-content></ng-content>
+  </div>
+</div>

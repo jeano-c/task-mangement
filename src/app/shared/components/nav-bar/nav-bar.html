@@ -1,0 +1,66 @@
+<aside class="w-64 flex-none bg-white h-full hidden md:flex md:flex-col border-r border-gray-200">
+  <div class="h-32 flex items-center px-6 border-b border-gray-100">
+    <img src="/logo.png" alt="Company Logo" />
+  </div>
+
+  <nav class="flex-1 flex flex-col gap-1 px-5 mt-6 overflow-y-auto">
+    <a
+      routerLink="/"
+      routerLinkActive="bg-blue-50 text-[#5577FF]"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="flex items-center gap-3 px-3 py-2.5 rounded-md text-gray-600 hover:bg-gray-50 hover:text-[#5577FF] transition-colors group"
+    >
+      <lucide-icon
+        [img]="Overview"
+        class="w-5 h-5 text-gray-400 group-hover:text-[#5577FF] group-[.bg-blue-50]:text-[#5577FF] transition-colors"
+      ></lucide-icon>
+      <span class="font-poppins font-medium text-sm">Overview</span>
+    </a>
+
+    <a
+      routerLink="/task"
+      routerLinkActive="bg-blue-50 text-[#5577FF]"
+      class="flex items-center gap-3 px-3 py-2.5 rounded-md text-gray-600 hover:bg-gray-50 hover:text-[#5577FF] transition-colors group"
+    >
+      <lucide-icon
+        [img]="Task"
+        class="w-5 h-5 text-gray-400 group-hover:text-[#5577FF] group-[.bg-blue-50]:text-[#5577FF] transition-colors"
+      ></lucide-icon>
+      <span class="font-poppins font-medium text-sm">Tasks</span>
+    </a>
+
+    <a
+      routerLink="/your-team"
+      routerLinkActive="bg-blue-50 text-[#5577FF]"
+      class="flex items-center gap-3 px-3 py-2.5 rounded-md text-gray-600 hover:bg-gray-50 hover:text-[#5577FF] transition-colors group"
+    >
+      <lucide-icon
+        [img]="Team"
+        class="w-5 h-5 text-gray-400 group-hover:text-[#5577FF] group-[.bg-blue-50]:text-[#5577FF] transition-colors"
+      ></lucide-icon>
+      <span class="font-poppins font-medium text-sm">Your Team</span>
+    </a>
+    <a
+      routerLink="/message"
+      routerLinkActive="bg-blue-50 text-[#5577FF]"
+      class="flex items-center gap-3 px-3 py-2.5 rounded-md text-gray-600 hover:bg-gray-50 hover:text-[#5577FF] transition-colors group"
+    >
+      <lucide-icon
+        [img]="Message"
+        class="w-5 h-5 text-gray-400 group-hover:text-[#5577FF] group-[.bg-blue-50]:text-[#5577FF] transition-colors"
+      ></lucide-icon>
+      <span class="font-poppins font-medium text-sm">Messages</span>
+    </a>
+    <a
+      routerLink="/settings"
+      routerLinkActive="bg-blue-50 text-[#5577FF]"
+      class="flex items-center gap-3 px-3 py-2.5 rounded-md text-gray-600 hover:bg-gray-50 hover:text-[#5577FF] transition-colors group"
+    >
+      <lucide-icon
+        [img]="Settings"
+        class="w-5 h-5 text-gray-400 group-hover:text-[#5577FF] group-[.bg-blue-50]:text-[#5577FF] transition-colors"
+      ></lucide-icon>
+      <span class="font-poppins font-medium text-sm">Settings</span>
+    </a>
+  </nav>
+</aside>

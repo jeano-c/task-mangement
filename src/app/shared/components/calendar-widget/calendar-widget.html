@@ -1,0 +1,54 @@
+<div class="bg-white rounded-3xl px-4 py-4 shadow-sm w-full w-95 border border-gray-100">
+  <div class="flex justify-between items-center mb-2 px-2">
+    <button
+      (click)="previousWeek()"
+      class="text-gray-400 hover:text-gray-800 transition-colors p-1 hover:bg-gray-100 rounded-full"
+    >
+      <lucide-icon [img]="ChevronLeft" class="w-5 h-5"></lucide-icon>
+    </button>
+
+    <span class="font-poppins font-semibold text-lg text-gray-900">
+      {{ currentDate | date: 'MMMM yyyy' }}
+    </span>
+
+    <button
+      (click)="nextWeek()"
+      class="text-gray-400 hover:text-gray-800 transition-colors p-1 hover:bg-gray-100 rounded-full"
+    >
+      <lucide-icon [img]="ChevronRight" class="w-5 h-5"></lucide-icon>
+    </button>
+  </div>
+
+  <div class="flex justify-between items-start gap-2.5">
+    @for (day of weekDays; track day.date) {
+      <div
+        (click)="selectDate(day)"
+        class="w-12 rounded-full flex flex-col items-center py-1.5 cursor-pointer transition-all duration-200 border border-transparent"
+        [class.bg-[#5577FF]]="isSameDate(day.date, selectedDate)"
+        [class.shadow-lg]="isSameDate(day.date, selectedDate)"
+        [class.shadow-blue-200]="isSameDate(day.date, selectedDate)"
+        [class.hover:bg-gray-50]="!isSameDate(day.date, selectedDate)"
+      >
+        <span
+          class="font-poppins text-xs font-medium mb-1 transition-colors"
+          [class.text-white]="isSameDate(day.date, selectedDate)"
+          [class.text-gray-500]="!isSameDate(day.date, selectedDate)"
+        >
+          {{ day.dayName }}
+        </span>
+
+        <div
+          class="w-10 h-10 flex items-center justify-center rounded-full text-sm font-bold transition-colors"
+          [class.bg-white]="isSameDate(day.date, selectedDate)"
+          [class.text-black]="isSameDate(day.date, selectedDate)"
+          [class.bg-gray-50]="!isSameDate(day.date, selectedDate)"
+          [class.text-gray-900]="!isSameDate(day.date, selectedDate)"
+          [class.border-blue-200]="!isSameDate(day.date, selectedDate) && day.isToday"
+          [class.border]="!isSameDate(day.date, selectedDate) && day.isToday"
+        >
+          {{ day.dayNumber }}
+        </div>
+      </div>
+    }
+  </div>
+</div>

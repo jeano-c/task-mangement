@@ -1,0 +1,74 @@
+<div class="flex justify-center items-center w-screen h-screen bg-[#FFFAFA]">
+  <div
+    class="flex flex-col bg-[#FFFFFF] w-[90%] md:w-[25%] min-w-87.5 px-5 py-8 drop-shadow-md border border-[#878787] rounded-2xl"
+  >
+    <div class="w-full font-poppins text-2xl mb-2"><p>Welcome !</p></div>
+    <div class="w-full mb-6">
+      <p class="font-poppins text-4xl font-semibold">Log in to</p>
+      <p class="font-poppins text-xl text-gray-600">Continue</p>
+    </div>
+
+    <div class="flex justify-start items-start flex-col gap-2 mt-2">
+      <label class="font-poppins font-medium text-sm" for="email">Username</label>
+      <input
+        class="border border-[#D0D5DD] rounded-md px-3.5 py-3 w-full outline-none focus:border-[#5577FF] focus:ring-1 focus:ring-[#5577FF] transition-all"
+        placeholder="Enter your email"
+        type="text"
+        name="email"
+        id="email"
+      />
+    </div>
+
+    <div class="flex flex-col gap-2 mt-4">
+      <label class="font-poppins font-medium text-sm" for="password">Password</label>
+      <div class="relative w-full">
+        <input
+          id="password"
+          [type]="showPassword ? 'text' : 'password'"
+          placeholder="Enter your password"
+          class="border border-[#D0D5DD] rounded-md px-3.5 py-3 w-full pr-12 outline-none focus:border-[#5577FF] focus:ring-1 focus:ring-[#5577FF] transition-all"
+        />
+
+        <button
+          type="button"
+          (click)="togglePassword()"
+          class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 cursor-pointer"
+        >
+          @if (showPassword) {
+            <lucide-icon [name]="EyeClose" class="w-5 h-5"></lucide-icon>
+          } @else {
+            <lucide-icon [name]="EyeIcon" class="w-5 h-5"></lucide-icon>
+          }
+        </button>
+      </div>
+    </div>
+
+    <div class="flex justify-between items-center w-full mt-4">
+      <div class="flex items-center gap-2">
+        <input
+          type="checkbox"
+          id="remember"
+          class="w-4 h-4 rounded border-gray-300 text-[#5577FF] focus:ring-[#5577FF] accent-[#5577FF] cursor-pointer"
+        />
+        <label for="remember" class="font-poppins text-sm text-gray-600 cursor-pointer select-none">
+          Remember me
+        </label>
+      </div>
+
+      <a
+        href="#"
+        class="font-poppins text-sm font-medium text-gray-900 hover:text-[#5577FF] transition-colors"
+      >
+        Forgot password?
+      </a>
+    </div>
+
+    <div class="w-full mt-8">
+      <button
+        class="cursor-pointer w-full bg-[#5577FF] text-white font-poppins font-medium py-3 rounded-md hover:bg-[#4466EE] shadow-sm hover:shadow-md active:scale-90 transition-all duration-150 ease-in-out"
+      >
+        Log In
+      </button>
+    </div>
+  </div>
+</div>
